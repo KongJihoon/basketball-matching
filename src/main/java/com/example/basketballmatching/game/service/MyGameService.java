@@ -38,9 +38,7 @@ public class MyGameService {
 
         LocalDateTime now = LocalDateTime.now(clock);
 
-        Page<MyUpcomingGameResponse> response = gameQueryRepository.findUpcomingGamesByUser(userId, pageable, now)
-                .map(participation -> MyUpcomingGameResponse.fromEntity(participation, userId));
-
+        Page<MyUpcomingGameResponse> response = gameQueryRepository.findUpcomingGamesByUser(userId, pageable, now);
 
         log.info("[내 예정 경기 조회 완료] userId={}, page={}, size={}", userId, pageable.getPageNumber(), pageable.getPageSize());
 
@@ -63,8 +61,7 @@ public class MyGameService {
 
         LocalDateTime now = LocalDateTime.now(clock);
 
-        Page<MyCompletedGameResponse> response = gameQueryRepository.findCompletedGamesByUser(userId, pageable, now)
-                .map(participation -> MyCompletedGameResponse.fromEntity(participation, userId));
+        Page<MyCompletedGameResponse> response = gameQueryRepository.findCompletedGamesByUser(userId, pageable, now);
 
 
 
