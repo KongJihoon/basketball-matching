@@ -17,7 +17,6 @@ import com.example.basketballmatching.user.type.GenderType;
 import com.example.basketballmatching.user.type.Position;
 import jakarta.persistence.EntityManager;
 import org.hibernate.Session;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -28,7 +27,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.servlet.View;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -73,8 +71,6 @@ class MyGameProjectionIntegrationTest {
 
     private UserEntity otherCreator;
     private int gameSequence;
-    @Autowired
-    private View view;
 
     @BeforeEach
     void setUp() {
