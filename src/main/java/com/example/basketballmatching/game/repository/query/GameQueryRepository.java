@@ -5,10 +5,13 @@ import com.example.basketballmatching.game.domain.ParticipantGameEntity;
 import com.example.basketballmatching.game.domain.QGameEntity;
 import com.example.basketballmatching.game.domain.QParticipantGameEntity;
 import com.example.basketballmatching.game.dto.request.GameListCondition;
+import com.example.basketballmatching.game.dto.response.MyCompletedGameResponse;
+import com.example.basketballmatching.game.dto.response.MyUpcomingGameResponse;
 import com.example.basketballmatching.game.type.GameSortType;
 import com.example.basketballmatching.user.domain.QUserEntity;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.OrderSpecifier;
+import com.querydsl.core.types.Projections;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -63,7 +66,7 @@ public class GameQueryRepository {
 
 
 
-    public Page<ParticipantGameEntity> findUpcomingGamesByUser(Long userId, Pageable pageable, LocalDateTime now) {
+    public Page<MyUpcomingGameResponse> findUpcomingGamesByUser(Long userId, Pageable pageable, LocalDateTime now) {
 
         QParticipantGameEntity participation = QParticipantGameEntity.participantGameEntity;
 
@@ -79,10 +82,25 @@ public class GameQueryRepository {
 
         condition.and(game.endDateTime.gt(now));
 
-
-        List<ParticipantGameEntity> content = jpaQueryFactory
-                .selectFrom(participation)
-                .join(participation.gameEntity, game).fetchJoin()
+        List<MyUpcomingGameResponse> content = jpaQueryFactory.
+                select(
+                        Projections.constructor(
+                                MyUpcomingGameResponse.class,
+                                game.gameId,
+                                game.title,
+                                game.placeName,
+                                game.address,
+                                game.cityName,
+                                game.matchFormat,
+                                game.matchGenderType,
+                                game.startDateTime,
+                                game.endDateTime,
+                                game.headCount,
+                                game.participantCount,
+                                game.gameStatus,
+                                game.userEntity.userId.eq(userId)
+                        )).from(participation)
+                .join(participation.gameEntity, game)
                 .where(condition)
                 .orderBy(game.startDateTime.asc(), participation.participantGameId.asc())
                 .offset(pageable.getOffset())
@@ -105,7 +123,7 @@ public class GameQueryRepository {
 
 
 
-    public Page<ParticipantGameEntity> findCompletedGamesByUser(Long userId, Pageable pageable, LocalDateTime now) {
+    public Page<MyCompletedGameResponse> findCompletedGamesByUser(Long userId, Pageable pageable, LocalDateTime now) {
 
         QParticipantGameEntity participation = QParticipantGameEntity.participantGameEntity;
 
@@ -122,9 +140,24 @@ public class GameQueryRepository {
 
         condition.and(game.endDateTime.loe(now));
 
-        List<ParticipantGameEntity> content = jpaQueryFactory
-                .selectFrom(participation)
-                .join(participation.gameEntity, game).fetchJoin()
+        List<MyCompletedGameResponse> content = jpaQueryFactory.
+                select(Projections.constructor(
+                        MyCompletedGameResponse.class,
+                        game.gameId,
+                        game.title,
+                        game.placeName,
+                        game.address,
+                        game.cityName,
+                        game.matchFormat,
+                        game.matchGenderType,
+                        game.startDateTime,
+                        game.endDateTime,
+                        game.headCount,
+                        game.participantCount,
+                        game.userEntity.userId.eq(userId)
+                ))
+                .from(participation)
+                .join(participation.gameEntity, game)
                 .where(condition)
                 .orderBy(game.endDateTime.desc(), participation.participantGameId.desc())
                 .offset(pageable.getOffset())

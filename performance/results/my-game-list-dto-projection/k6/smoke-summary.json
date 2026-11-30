@@ -1,0 +1,223 @@
+{
+  "root_group": {
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": {
+      "setup": {
+        "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+        "groups": {},
+        "checks": {
+          "테스트 사용자 로그인이 성공했다": {
+            "name": "테스트 사용자 로그인이 성공했다",
+            "path": "::setup::테스트 사용자 로그인이 성공했다",
+            "id": "e3bb4df8edeac668852186bffc310f92",
+            "passes": 1,
+            "fails": 0
+          }
+        },
+        "name": "setup",
+        "path": "::setup"
+      }
+    },
+    "checks": {
+      "내 예정 경기 목록 응답이 200이다": {
+        "id": "65f95f3acad539008aaa7127b8eadf3e",
+        "passes": 10,
+        "fails": 0,
+        "name": "내 예정 경기 목록 응답이 200이다",
+        "path": "::내 예정 경기 목록 응답이 200이다"
+      },
+      "예상한 페이지 크기를 반환했다": {
+        "path": "::예상한 페이지 크기를 반환했다",
+        "id": "67822b2b3ff084f802ec430058f5803a",
+        "passes": 10,
+        "fails": 0,
+        "name": "예상한 페이지 크기를 반환했다"
+      },
+      "서버 오류가 발생하지 않았다": {
+        "name": "서버 오류가 발생하지 않았다",
+        "path": "::서버 오류가 발생하지 않았다",
+        "id": "86ce4fead4bc68a4fea4fd8a08698d4f",
+        "passes": 10,
+        "fails": 0
+      }
+    },
+    "name": "",
+    "path": ""
+  },
+  "metrics": {
+    "http_req_receiving": {
+      "p(95)": 3.7467999999999986,
+      "p(99)": 4.94056,
+      "avg": 1.6327692307692308,
+      "min": 0.553,
+      "med": 1.329,
+      "max": 5.239,
+      "p(90)": 2.58
+    },
+    "my_game_list_unexpected_response": {
+      "count": 0,
+      "rate": 0,
+      "thresholds": {
+        "count==0": false
+      }
+    },
+    "http_req_waiting": {
+      "p(90)": 87.263,
+      "p(95)": 116.63459999999998,
+      "p(99)": 140.25011999999998,
+      "avg": 46.72623076923078,
+      "min": 7.797,
+      "med": 38.624,
+      "max": 146.154
+    },
+    "http_req_blocked": {
+      "max": 2.196,
+      "p(90)": 0.8998,
+      "p(95)": 1.4357999999999995,
+      "p(99)": 2.04396,
+      "avg": 0.3074615384615385,
+      "min": 0.002,
+      "med": 0.012
+    },
+    "http_req_failed{endpoint:my-game-list-upcoming}": {
+      "fails": 10,
+      "passes": 0,
+      "thresholds": {
+        "rate<0.01": false
+      },
+      "value": 0
+    },
+    "my_game_list_expected_page_size": {
+      "fails": 0,
+      "passes": 10,
+      "thresholds": {
+        "rate>0.99": false
+      },
+      "value": 1
+    },
+    "http_req_tls_handshaking": {
+      "min": 0,
+      "med": 0,
+      "max": 0,
+      "p(90)": 0,
+      "p(95)": 0,
+      "p(99)": 0,
+      "avg": 0
+    },
+    "vus_max": {
+      "value": 2,
+      "min": 2,
+      "max": 2
+    },
+    "iterations": {
+      "count": 10,
+      "rate": 0.9705391859563756
+    },
+    "http_req_connecting": {
+      "avg": 0.09569230769230769,
+      "min": 0,
+      "med": 0,
+      "max": 0.55,
+      "p(90)": 0.4466000000000001,
+      "p(95)": 0.5278,
+      "p(99)": 0.54556
+    },
+    "http_req_duration{endpoint:my-game-list-upcoming}": {
+      "med": 39.4165,
+      "max": 50.404,
+      "p(90)": 44.398300000000006,
+      "p(95)": 47.40115,
+      "p(99)": 49.803430000000006,
+      "avg": 36.9844,
+      "min": 21.044,
+      "thresholds": {
+        "p(95)<5000": false
+      }
+    },
+    "http_req_sending": {
+      "p(95)": 0.22819999999999988,
+      "p(99)": 0.34003999999999995,
+      "avg": 0.07130769230769232,
+      "min": 0.01,
+      "med": 0.038,
+      "max": 0.368,
+      "p(90)": 0.1338
+    },
+    "iteration_duration": {
+      "max": 52.234166,
+      "p(90)": 45.457653799999996,
+      "p(95)": 48.845909899999995,
+      "p(99)": 51.55651478,
+      "avg": 38.071474900000005,
+      "min": 21.455375,
+      "med": 40.550250000000005
+    },
+    "http_reqs": {
+      "count": 13,
+      "rate": 1.2617009417432883
+    },
+    "dropped_iterations": {
+      "count": 0,
+      "rate": 0,
+      "thresholds": {
+        "count==0": false
+      }
+    },
+    "http_req_duration": {
+      "max": 151.407,
+      "p(90)": 89.85440000000001,
+      "p(95)": 120.39299999999997,
+      "p(99)": 145.20420000000001,
+      "avg": 48.43030769230769,
+      "min": 8.626,
+      "med": 40.222
+    },
+    "my_game_list_system_error": {
+      "count": 0,
+      "rate": 0,
+      "thresholds": {
+        "count==0": false
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "med": 40.222,
+      "max": 151.407,
+      "p(90)": 89.85440000000001,
+      "p(95)": 120.39299999999997,
+      "p(99)": 145.20420000000001,
+      "avg": 48.43030769230769,
+      "min": 8.626
+    },
+    "data_sent": {
+      "count": 5091,
+      "rate": 494.1014995703908
+    },
+    "data_received": {
+      "rate": 40936.178216616776,
+      "count": 421788
+    },
+    "vus": {
+      "max": 0,
+      "value": 0,
+      "min": 0
+    },
+    "checks{endpoint:my-game-list-upcoming}": {
+      "passes": 30,
+      "fails": 0,
+      "thresholds": {
+        "rate>0.99": false
+      },
+      "value": 1
+    },
+    "checks": {
+      "passes": 31,
+      "fails": 0,
+      "value": 1
+    },
+    "http_req_failed": {
+      "passes": 0,
+      "fails": 13,
+      "value": 0
+    }
+  }
+}

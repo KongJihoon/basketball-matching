@@ -1,0 +1,185 @@
+{
+    "root_group": {
+        "groups": {},
+        "checks": {
+                "복합 필터 최신순 목록 응답이 200이다": {
+                    "name": "복합 필터 최신순 목록 응답이 200이다",
+                    "path": "::복합 필터 최신순 목록 응답이 200이다",
+                    "id": "90aaa97ba8dfcf850deae8673a42b4e2",
+                    "passes": 9001,
+                    "fails": 0
+                }
+            },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "metrics": {
+        "checks": {
+            "passes": 9001,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_duration{endpoint:game-list}": {
+            "max": 85.684,
+            "p(90)": 20.48,
+            "p(95)": 21.043,
+            "p(99)": 25.244,
+            "avg": 18.742796689256778,
+            "min": 15.156,
+            "med": 18.702,
+            "thresholds": {
+                "p(95)<1000": false
+            }
+        },
+        "http_reqs": {
+            "count": 9001,
+            "rate": 49.9996422645304
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 9001,
+            "value": 0
+        },
+        "http_req_sending": {
+            "avg": 0.018484279524497414,
+            "min": 0.004,
+            "med": 0.016,
+            "max": 2.139,
+            "p(90)": 0.028,
+            "p(95)": 0.032,
+            "p(99)": 0.055
+        },
+        "data_sent": {
+            "count": 1989221,
+            "rate": 11049.92094046122
+        },
+        "http_req_connecting": {
+            "avg": 0.002125986001555383,
+            "min": 0,
+            "med": 0,
+            "max": 0.837,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.133
+        },
+        "iterations": {
+            "count": 9001,
+            "rate": 49.9996422645304
+        },
+        "http_req_waiting": {
+            "avg": 18.55880702144208,
+            "min": 15.093,
+            "med": 18.503,
+            "max": 85.578,
+            "p(90)": 20.227,
+            "p(95)": 20.776,
+            "p(99)": 25.153
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(99)": 25.244,
+            "avg": 18.742796689256778,
+            "min": 15.156,
+            "med": 18.702,
+            "max": 85.684,
+            "p(90)": 20.48,
+            "p(95)": 21.043
+        },
+        "iteration_duration": {
+            "p(99)": 25.441083,
+            "avg": 18.901903703921842,
+            "min": 15.209541,
+            "med": 18.87,
+            "max": 85.829167,
+            "p(90)": 20.685833,
+            "p(95)": 21.2625
+        },
+        "checks{endpoint:game-list}": {
+            "passes": 9001,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "data_received": {
+            "count": 34411773,
+            "rate": 191153.90953096614
+        },
+        "http_req_blocked": {
+            "p(90)": 0.009,
+            "p(95)": 0.011,
+            "p(99)": 0.171,
+            "avg": 0.008376624819464678,
+            "min": 0.001,
+            "med": 0.005,
+            "max": 3.287
+        },
+        "http_req_duration": {
+            "avg": 18.742796689256778,
+            "min": 15.156,
+            "med": 18.702,
+            "max": 85.684,
+            "p(90)": 20.48,
+            "p(95)": 21.043,
+            "p(99)": 25.244
+        },
+        "http_req_failed{endpoint:game-list}": {
+            "passes": 0,
+            "fails": 9001,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "dropped_iterations": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_req_receiving": {
+            "avg": 0.16550538829018996,
+            "min": 0.014,
+            "med": 0.158,
+            "max": 2.506,
+            "p(90)": 0.282,
+            "p(95)": 0.315,
+            "p(99)": 0.42
+        },
+        "vus_max": {
+            "min": 50,
+            "max": 50,
+            "value": 50
+        }
+    },
+    "setup_data": {
+        "profile": {
+            "duration": "3m",
+            "maxVUs": 200,
+            "preAllocatedVUs": 50,
+            "rate": 50
+        },
+        "queryCase": "full-filter-latest",
+        "requestUrl": "http://localhost:8080/api/v1/games?page=0&size=10&cityName=SEOUL&gameStatus=RECRUITING&matchFormat=FIVE_ON_FIVE&fieldStatus=OUTDOOR&sortType=LATEST",
+        "startedAtUtc": "2026-11-25T10:12:42.652Z",
+        "testMode": "baseline",
+        "testPhase": "before",
+        "testRun": "run-01"
+    }
+}
